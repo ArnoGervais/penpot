@@ -1,0 +1,96 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
+//
+// Copyright (c) KALEIDOS SUBSIDIARY SL
+
+@use "ds/_borders.scss" as *;
+@use "ds/_sizes.scss" as *;
+@use "ds/_utils.scss" as *;
+@use "ds/typography.scss" as *;
+
+.progress-modal {
+  --export-modal-bg-color: var(--color-background-primary);
+  --export-modal-fg-color: var(--color-foreground-primary);
+  --export-modal-icon-color: var(--color-foreground-primary);
+  --export-modal-border-color: var(--color-background-quaternary);
+
+  position: absolute;
+  inset-inline-end: var(--sp-l);
+  inset-block-start: px2rem(48);
+  display: grid;
+  grid-template-columns: $sz-24 1fr auto;
+  grid-template-areas:
+    "icon text close"
+    "bar bar bar";
+  gap: var(--sp-xs) var(--sp-s);
+  padding-block-start: var(--sp-s);
+  background-color: var(--export-modal-bg-color);
+  border: $b-1 solid var(--export-modal-border-color);
+  border-radius: $br-8;
+  z-index: var(--z-index-notifications);
+  overflow: hidden;
+}
+
+.has-error {
+  --export-modal-bg-color: var(--color-background-error);
+  --export-modal-fg-color: var(--color-foreground-primary);
+  --export-modal-icon-color: var(--color-accent-error);
+  --export-modal-border-color: var(--color-accent-error);
+
+  grid-template-areas: "icon text close";
+  gap: var(--sp-s);
+  padding-block: var(--sp-s);
+}
+
+.icon {
+  grid-area: icon;
+  align-self: center;
+  margin-inline-start: var(--sp-s);
+  color: var(--export-modal-icon-color);
+}
+
+.title {
+  @include use-typography("body-medium");
+
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--sp-s);
+  grid-area: text;
+  align-self: center;
+  padding: 0;
+  margin: 0;
+  color: var(--export-modal-fg-color);
+}
+
+.progress {
+  @include use-typography("body-medium");
+
+  padding-inline-start: var(--sp-s);
+  margin: 0;
+  align-self: center;
+  color: var(--color-foreground-secondary);
+}
+
+.retry-btn {
+  @include use-typography("body-small");
+
+  display: inline;
+  text-align: start;
+  color: var(--color-accent-primary);
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.progress-close-button {
+  grid-area: close;
+  margin-inline-end: var(--sp-xs);
+}
+
+.progress-bar {
+  margin-block-start: 0;
+  grid-area: bar;
+}

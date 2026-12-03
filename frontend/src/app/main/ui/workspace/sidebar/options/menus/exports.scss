@@ -1,0 +1,96 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
+//
+// Copyright (c) KALEIDOS SUBSIDIARY SL
+
+@use "ds/_borders.scss" as *;
+@use "ds/_sizes.scss" as *;
+@use "ds/_utils.scss" as *;
+@use "ds/typography.scss" as *;
+
+// Only for %input-element: the suffix input moves to the DS with the text
+// inputs group.
+@use "refactor/common-refactor.scss" as deprecated;
+@use "../../../sidebar/common/sidebar.scss" as sidebar;
+
+.element-set {
+  @include sidebar.option-grid-structure;
+}
+
+.element-title {
+  grid-column: span 8;
+}
+
+.title-spacing-export {
+  padding-inline-start: px2rem(2);
+  margin: 0;
+}
+
+.element-set-content {
+  @include sidebar.option-grid-structure;
+
+  gap: var(--sp-xs);
+}
+
+.multiple-exports {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-xs);
+  grid-column: 1 / span 9;
+
+  .label {
+    @include use-typography("body-small");
+
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    border-radius: $br-8;
+    block-size: $sz-32;
+    padding: var(--sp-s);
+    background-color: var(--color-background-tertiary);
+    color: var(--color-foreground-primary);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-xs);
+  }
+}
+
+.element-group {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+}
+
+.input-wrapper {
+  grid-column: span 7;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+.format-select,
+.size-select {
+  grid-column: span 2;
+  padding: 0;
+
+  .dropdown-upwards {
+    inset-block-start: unset;
+    inset-block-end: px2rem(36);
+    inline-size: px2rem(80);
+  }
+}
+
+.suffix-input {
+  @extend %input-element;
+  @include use-typography("body-small");
+
+  grid-column: span 3;
+}
+
+.export-btn {
+  grid-column: 1 / span 9;
+  justify-content: center;
+}
